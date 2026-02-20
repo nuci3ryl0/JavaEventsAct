@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Interactive Profile Card</title>
+    </head>
+    <body>
+
+        <!-- Your HTML elements (inputs, buttons, profile card) must be here -->
+        <input type="text" id="name-input" placeholder="Enter your name">
+        <button id="update-btn">Update Name</button>
+        <div id="profile-name">Your Name</div>
+        <div id="avatar">?</div>
+        <div id="status">Ready</div>
+        <button id="theme-btn">Toggle Theme</button>
+        <button id="like-btn">Like</button>
+        <div id="like-count">0</div>
+        <button id="reset-btn">Reset</button>
+
+        <!-- Only one script block is needed -->
+        <script>
+            const nameInput = document.querySelector("#name-input");
+            const updateBtn = document.querySelector("#update-btn");
+            const profileName = document.querySelector("#profile-name");
+            const avatar = document.querySelector("#avatar");
+            const statusBar = document.querySelector("#status");
+
+            updateBtn.addEventListener("click", function () {
+                const name = nameInput.value;
+                if (name.trim() !== "") {
+                    profileName.textContent = name;
+                    avatar.textContent = name[0].toUpperCase();
+                    statusBar.textContent = `✅ Name updated to ${name}!`;
+                    nameInput.value = "";
+                }
+            });
+
+            const themeBtn = document.querySelector("#theme-btn");
+            const body = document.querySelector("body");
+
+            themeBtn.addEventListener("click", function () {
+                body.classList.toggle("light-mode");
+                if (body.classList.contains("light-mode")) {
+                    statusBar.textContent = "☀️ Light mode!";
+                } else {
+                    statusBar.textContent = "🌙 Dark mode!";
+                }
+            });
+
+            const likeBtn = document.querySelector("#like-btn");
+            const likeCountDisplay = document.querySelector("#like-count");
+            let likes = 0;
+
+            likeBtn.addEventListener("click", function () {
+                likes++;
+                likeCountDisplay.textContent = likes;
+                statusBar.textContent = `❤️ You have ${likes} like(s)!`;
+            });
+
+            const resetBtn = document.querySelector("#reset-btn");
+            resetBtn.addEventListener("click", function () {
+                profileName.textContent = "Your Name";
+                avatar.textContent = "?";
+                likes = 0;
+                likeCountDisplay.textContent = "0";
+                statusBar.textContent = "🔄 Everything has been reset!";
+            });
+        </script>
+
+    </body>
+</html>
